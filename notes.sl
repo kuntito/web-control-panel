@@ -11,3 +11,6 @@
 
 +   run server with:
     `npm run dev`
+
++   chakra ui:
+    `npm i @chakra-ui/react@2.10.3`
