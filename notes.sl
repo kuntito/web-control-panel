@@ -14,3 +14,6 @@
 
 +   chakra ui:
     `npm i @chakra-ui/react@2.10.3`
+
++   zustand state management
+    `npm i zustand`
