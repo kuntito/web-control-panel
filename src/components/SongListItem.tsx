@@ -2,6 +2,7 @@ import { HStack, Text, VStack, IconButton, Image } from "@chakra-ui/react";
 import { Song } from "../models/Song";
 import { useState } from "react";
 import DeleteSongDialog from "./DeleteSongDialog";
+import { DeleteIcon } from "./icons/DeleteIcon";
 
 interface Props {
     song: Song;
@@ -38,7 +39,7 @@ const SongListItem = ({ song }: Props) => {
                 <IconButton
                     aria-label="upload"
                     variant={"ghost"}
-                    icon={<Image src="/assets/ic_delete.svg" />}
+                    icon={<DeleteIcon boxSize={"24px"} />}
                     onClick={() => setIsDialogOpen(true)}
                 />
             </HStack>

@@ -1,4 +1,5 @@
 import { Box, Image, Text, VStack } from "@chakra-ui/react";
+import { UploadIcon } from "./icons/UploadIcon";
 
 const UploadSongFilePicker = () => {
     const onUploadSongClick = () => {
@@ -7,9 +8,8 @@ const UploadSongFilePicker = () => {
 
     return (
         <VStack>
-            <Image
-                width={"128px"}
-                src="/assets/ic_upload.svg"
+            <UploadIcon
+                boxSize={"128px"}
             />
             <Box height={"8px"} />
             <Text

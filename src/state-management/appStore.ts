@@ -6,7 +6,9 @@ interface appStore {
 }
 
 const useAppStore = create<appStore>((set, get) => {
-    const songs = dummySongList;
+    const songs: Song[] = [
+        ...dummySongList
+    ];
 
     return {
         songs: songs
