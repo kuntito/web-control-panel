@@ -18,6 +18,7 @@ const theme = extendTheme({
         global: {
             body: {
                 background: "palette.kdb",
+                color: "palette.telli",
             }
         }
     },
