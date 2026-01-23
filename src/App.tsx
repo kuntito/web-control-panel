@@ -1,3 +1,4 @@
+import './config/.envConfig'
 import { Box, Center } from "@chakra-ui/react";
 import AppHeader from "./components/AppHeader";
 import UploadSongFilePicker from "./components/UploadSongFilePicker";
