@@ -1,5 +1,6 @@
 import { useToast } from "@chakra-ui/react";
 import { ActionFunction } from "../types/action.types";
+import appToastConfig from "../config/toastConfig";
 
 type ToastStatus =
     | "info"
@@ -50,11 +51,9 @@ const useActionWithToast = (onActionSuccess?: () => void) => {
             specificToastStatus || (actionSucceeds ? "success" : "error");
 
         toast({
+            ...appToastConfig,
             description: message,
             status: toastStatus,
-            isClosable: true,
-            position: "top",
-            duration: 1000,
         });
 
         if (actionSucceeds && onActionSuccess) {
