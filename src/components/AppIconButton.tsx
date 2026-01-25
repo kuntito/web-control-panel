@@ -4,14 +4,14 @@ import { ReactElement } from "react";
 interface Props {
     icon: ReactElement;
     iconColor: string;
-    iconHoverColor: string;
+    iconColorWhenHovered?: string;
     onClick: () => void;
 }
 
 const AppIconButton = ({
     icon,
     iconColor,
-    iconHoverColor,
+    iconColorWhenHovered = iconColor,
     onClick
 }: Props) => {
     return <IconButton
@@ -26,9 +26,10 @@ const AppIconButton = ({
                 color: iconColor,
             },
             '&:hover svg': {
-                color: iconHoverColor,
+                color: iconColorWhenHovered,
             }
         }}
+        onClick={onClick}
     />
 }
 

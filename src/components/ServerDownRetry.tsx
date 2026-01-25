@@ -17,7 +17,7 @@ const ServerDownRetry = () => {
             <AppIconButton
                 icon={<RetryIcon boxSize="24px" />}
                 iconColor="palette.marcelo"
-                iconHoverColor="palette.telli"
+                iconColorWhenHovered="palette.telli"
                 onClick={() => {}}
             />
         </VStack>

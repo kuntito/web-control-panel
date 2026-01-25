@@ -21,27 +21,27 @@ type ToastStatus =
  * indicating whether the action succeeded and what message to display.
  * 
  * this hook handles executing said action, showing the appropriate toast (success/error).
- * user can also specify toast status via `specificToastStatus` in the executeAction call.
+ * user can also specify toast status via `specificToastStatus` in the executeActionThenToast call.
  * in the event you want to do something after action succeeds (like navigate to home page),
  * provide a callback with `onActionSuccess`.
  * 
  * @param onActionSuccess - runs after successful action
- * @returns executeAction - function that takes your action and handles the rest
+ * @returns executeActionThenToast - function that takes your action and handles the toast after function executes
  * 
  * @example
  * const whatToDoIfActionSucceeds = () => dismissDialog();
- * const executeAction = useActionWithToast(whatToDoIfActionSucceeds);
+ * const executeActionThenToast = useActionWithToast(whatToDoIfActionSucceeds);
  * 
  * const actionThatUserShouldBeAwareOf = async () => {
  *   await deleteSong(id);
  *   return { actionSucceeds: true, message: 'song deleted successfully' };
  * };
- * executeAction(actionThatUserShouldBeAwareOf);
+ * executeActionThenToast(actionThatUserShouldBeAwareOf);
  */
 const useActionWithToast = (onActionSuccess?: () => void) => {
     const toast = useToast();
 
-    const executeAction = async (
+    const executeActionThenToast = async (
         actionFn: ActionFunction,
         specificToastStatus?: ToastStatus
     ) => {
@@ -61,7 +61,7 @@ const useActionWithToast = (onActionSuccess?: () => void) => {
         }
     };
 
-    return executeAction;
+    return executeActionThenToast;
 };
 
 export default useActionWithToast;

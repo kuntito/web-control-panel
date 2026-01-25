@@ -1,21 +1,23 @@
-import { Box, Image, Text, VStack } from "@chakra-ui/react";
+import { Box, Text, VStack } from "@chakra-ui/react";
+import useFileUpload from "../hooks/useFileUpload";
 import { UploadIcon } from "./icons/UploadIcon";
 
-const UploadSongFilePicker = () => {
-    const onUploadSongClick = () => {
 
-    }
+const UploadSongFilePicker = () => {
+    const { triggerFileSelect, UploadFileInput } = useFileUpload();
 
     return (
         <VStack>
-            <UploadIcon
-                boxSize={"128px"}
+            <UploadFileInput />
+            <UploadIcon 
+                boxSize={"80px"}
             />
             <Box height={"8px"} />
             <Text
                 textDecoration={"underline"}
                 cursor={"pointer"}
-                onClick={onUploadSongClick}
+                fontSize={"modu"}
+                onClick={triggerFileSelect}
             >upload songs</Text>
         </VStack>
     );

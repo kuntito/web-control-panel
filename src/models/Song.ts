@@ -1,4 +1,4 @@
-import { ApiSongMd } from "../services/soundsApiClient";
+import { ApiSongMd } from "../services/types/getSongsMd.types";
 
 export interface Song {
     id: string;

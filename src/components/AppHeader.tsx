@@ -1,10 +1,15 @@
-import { Divider, Text, HStack, VStack, IconButton, Image } from "@chakra-ui/react"
+import { Divider, Text, HStack, VStack, Box } from "@chakra-ui/react"
 import { UploadIcon } from "./icons/UploadIcon";
 import useAppStore from "../state-management/appStore";
+import useFileUpload from "../hooks/useFileUpload";
+import AppIconButton from "./AppIconButton";
+
 
 const AppHeader = () => {
     const songs = useAppStore((s) => s.songs);
+    const { triggerFileSelect, UploadFileInput } = useFileUpload();
 
+    
     return <VStack>
         <HStack
             w={"100%"}
@@ -23,21 +28,21 @@ const AppHeader = () => {
             </Text>
             {
                 songs.length &&
-                <IconButton 
-                    aria-label="upload"
-                    variant={"ghost"}
-                    icon={
-                        <UploadIcon
-                            color={"palette.telli"} 
-                            boxSize={"24px"}
-                        />
-                    }
-                    width={"24px"}
-                    minW={"24px"}
-                    color={"red"}
+                <Box
                     position={"absolute"}
                     right={"24px"}
-                />
+                >
+                    <UploadFileInput />
+                    <AppIconButton 
+                        iconColor="palette.telli"
+                        icon={
+                            <UploadIcon
+                                boxSize={"24px"}
+                            />
+                        }
+                        onClick={triggerFileSelect}
+                    />
+                </Box>
             }
         </HStack>
         <Divider bg={"palette.marcelo"} height={0.4}/>
