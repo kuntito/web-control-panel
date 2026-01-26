@@ -2,6 +2,8 @@ import { Box, HStack, Text, VStack } from "@chakra-ui/react";
 import AppDialog from "./AppDialog";
 import AppButton from "./AppButton";
 import { Song } from "../models/Song";
+import useAppStore from "../state-management/appStore";
+import useActionWithToast from "../hooks/useActionWithToast";
 
 interface Props {
     isOpen: boolean;
@@ -10,13 +12,21 @@ interface Props {
 }
 
 const DeleteSongDialog = ({ song, isOpen, onDismiss }: Props) => {
+    const deleteSong = useAppStore((s) => s.deleteSong);
+
+    // i want to display a toast after deleting a song..
+    const executeActionThenToast = useActionWithToast();
+
     const onCancel = () => {
         onDismiss();
-    }
+    };
 
     const onConfirmDelete = () => {
+        executeActionThenToast(() =>
+            deleteSong(song.id)
+        );
         onDismiss();
-    }
+    };
 
     return (
         <AppDialog
@@ -30,12 +40,14 @@ const DeleteSongDialog = ({ song, isOpen, onDismiss }: Props) => {
                         <Text
                             fontWeight={"bold"}
                             fontSize={"18px"}
-                        >
+                            textAlign={"center"}
+                            >
                             {song.title}
                         </Text>
                         <Text
                             fontWeight={"light"}
                             fontSize={"16px"}
+                            textAlign={"center"}
                         >
                             {song.artist}
                         </Text>
@@ -48,14 +60,18 @@ const DeleteSongDialog = ({ song, isOpen, onDismiss }: Props) => {
                     <AppButton
                         variant={"outline"}
                         border={"2px"}
+                        color={"palette.telli"}
                         onClick={onCancel}
                     >
                         cancel
                     </AppButton>
-                    <AppButton 
-                        bg={"palette.raze"}
-                        onClick={onDismiss}
-                    >delete</AppButton>
+                    <AppButton
+                        bg={"palette.debit"}
+                        color={"palette.telli"}
+                        onClick={onConfirmDelete}
+                    >
+                        delete
+                    </AppButton>
                 </HStack>
             }
         />

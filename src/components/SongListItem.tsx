@@ -3,6 +3,7 @@ import { Song } from "../models/Song";
 import { useState } from "react";
 import DeleteSongDialog from "./DeleteSongDialog";
 import { DeleteIcon } from "./icons/DeleteIcon";
+import AppIconButton from "./AppIconButton";
 
 interface Props {
     song: Song;
@@ -36,11 +37,10 @@ const SongListItem = ({ song }: Props) => {
                         {artist}
                     </Text>
                 </VStack>
-                <IconButton
-                    aria-label="upload"
-                    variant={"ghost"}
+                <AppIconButton 
                     icon={<DeleteIcon boxSize={"24px"} />}
-                    onClick={() => setIsDialogOpen(true)}
+                    onClick={() => setIsDialogOpen(true)} 
+                    iconColor={"palette.telli"}
                 />
             </HStack>
             <DeleteSongDialog

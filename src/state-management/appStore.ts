@@ -2,7 +2,7 @@ import { dummySongList, Song, toSong } from "../models/Song";
 import { create } from "zustand";
 import soundsApiClient from "../services/soundsApiClient";
 import { ActionResult } from "../types/action.types";
-import { SampleFailureResponseUploadSong, SampleSuccessResponseUploadSong } from "../services/types/uploadSong.types";
+import { SampleFailureResponseUploadSong, SampleSuccessResponseUploadSong, UploadSongResponse } from "../services/types/uploadSong.types";
 
 // TODO implement DRY?
 type FetchStatus = 
@@ -16,6 +16,12 @@ type UploadStatus =
     | "uploading"
     | "success"
     | "error"
+    
+type DeleteStatus = 
+    | "idle"
+    | "deleting"
+    | "success"
+    | "error"
 
 interface appStore {
     songs: Song[];
@@ -23,12 +29,15 @@ interface appStore {
     fetchSongs: () => Promise<void>;
     uploadStatus: UploadStatus;
     uploadSong: (file: File) => Promise<ActionResult>;
+    deleteStatus: DeleteStatus;
+    deleteSong: (songId: string) => Promise<ActionResult>;
 }
 
 const useAppStore = create<appStore>((set) => {
     const songs: Song[] = [];
     const fetchStatus: FetchStatus = "idle";
     const uploadStatus: UploadStatus = "idle";
+    const deleteStatus: DeleteStatus = "idle";
 
     // TODO are we fetching on every refresh?
     // how do i cache this joint?
@@ -83,12 +92,45 @@ const useAppStore = create<appStore>((set) => {
         }
     }
 
+    const deleteSong = async(songId: string): Promise<ActionResult> => {
+        set({ deleteStatus: "deleting" });
+        
+        try {
+            
+            const res = await soundsApiClient.deleteSong(songId);
+            if (res.success) {
+                set({ deleteStatus: "success"});
+                return {
+                    actionSucceeds: true,
+                    message: `song deleted`
+                }
+            } else {
+                set({ deleteStatus: "error"});
+                return {
+                    actionSucceeds: false,
+                    message: res.clientErrorMessage || "an error occurred"
+                }
+
+            }
+
+        } catch {
+            set({ deleteStatus: "error" });
+            return {
+                actionSucceeds: false,
+                message: "delete failed."
+            }
+
+        }
+    }
+
     return {
         songs: songs,
         fetchStatus: fetchStatus,
         fetchSongs: fetchSongs,
         uploadStatus: uploadStatus,
         uploadSong: uploadSong,
+        deleteStatus: deleteStatus,
+        deleteSong: deleteSong,
     }
 })
 

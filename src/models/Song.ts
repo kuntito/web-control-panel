@@ -8,8 +8,8 @@ export interface Song {
 
 export const toSong = (apiSongMd: ApiSongMd): Song => ({
     id: apiSongMd.id,
-    title: apiSongMd.title,
-    artist: apiSongMd.artist
+    title: apiSongMd.title || '...',
+    artist: apiSongMd.artist || '...'
 })
 
 export const dummySong: Song = {
