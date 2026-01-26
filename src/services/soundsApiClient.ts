@@ -1,4 +1,5 @@
 import { envConfig } from "../config/.envConfig";
+import fetchWithTimeout from "./helpers/fetchWithTimeout";
 import { GetSongsMdResponse } from "./types/getSongsMd.types";
 import { SampleFailureResponseUploadSong, SampleSuccessResponseUploadSong, UploadSongResponse } from "./types/uploadSong.types";
 
@@ -6,7 +7,7 @@ const BASE_URL = envConfig.VITE_SOUNDS_API_BASE_URL;
 
 const soundsApiClient = {
     getSongsMd: async (): Promise<GetSongsMdResponse> => {
-        const response = await fetch(`${BASE_URL}/api/sounds/songs-md`);
+        const response = await fetchWithTimeout(`${BASE_URL}/api/sounds/songs-md`);
         return response.json();
     },
     uploadSong: async (file: File): Promise<UploadSongResponse> => {
